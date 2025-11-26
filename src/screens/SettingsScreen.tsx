@@ -95,7 +95,7 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
       storeLogout();
 
       // 跳转到登录页
-      navigation.replace('Login');
+      // navigation.replace('Login'); // AppNavigator 会根据 auth 状态自动切换，不需要手动跳转
 
       Alert.alert(t('common.success'), t('auth.logout_success'), [{text: t('common.confirm')}]);
     } catch (error) {
