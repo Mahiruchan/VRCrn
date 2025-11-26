@@ -2,15 +2,25 @@ import React, {useCallback, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 
 import {Alert, ScrollView, StyleSheet, View} from 'react-native';
-import {Button, Dialog, Divider, List, Portal, RadioButton, Switch, Text, useTheme} from 'react-native-paper';
+import {
+  Button,
+  Dialog,
+  Divider,
+  List,
+  Portal,
+  RadioButton,
+  Switch,
+  Text,
+  useTheme,
+} from 'react-native-paper';
 
 import {logout as apiLogout} from '@/api/auth';
-import {type SupportedLanguage,supportedLanguages} from '@/i18n';
+import {type SupportedLanguage, supportedLanguages} from '@/i18n';
 import {websocketService} from '@/services/websocket';
 import {useAuthStore} from '@/store/auth';
 import {useFeedStore} from '@/store/feed';
 import {useLanguageStore} from '@/store/language';
-import {type ThemeMode,useThemeStore} from '@/store/theme';
+import {type ThemeMode, useThemeStore} from '@/store/theme';
 import type {SettingsScreenNavigationProp} from '@/types/navigation';
 import {logger} from '@/utils/logger';
 
@@ -23,12 +33,24 @@ const leftPalette = (props: any) => <List.Icon {...props} icon="palette" />;
 const leftTranslate = (props: any) => <List.Icon {...props} icon="translate" />;
 const leftBell = (props: any) => <List.Icon {...props} icon="bell" />;
 const leftStar = (props: any) => <List.Icon {...props} icon="star" />;
-const leftDeleteSweep = (props: any) => <List.Icon {...props} icon="delete-sweep" />;
-const leftInfoOutline = (props: any) => <List.Icon {...props} icon="information-outline" />;
-const leftFileDocumentOutline = (props: any) => <List.Icon {...props} icon="file-document-outline" />;
-const rightChevron = (props: any) => <List.Icon {...props} icon="chevron-right" />;
+const leftDeleteSweep = (props: any) => (
+  <List.Icon {...props} icon="delete-sweep" />
+);
+const leftInfoOutline = (props: any) => (
+  <List.Icon {...props} icon="information-outline" />
+);
+const leftFileDocumentOutline = (props: any) => (
+  <List.Icon {...props} icon="file-document-outline" />
+);
+const rightChevron = (props: any) => (
+  <List.Icon {...props} icon="chevron-right" />
+);
 
-export default function SettingsScreen({navigation}: {navigation: SettingsScreenNavigationProp}) {
+export default function SettingsScreen({
+  navigation,
+}: {
+  navigation: SettingsScreenNavigationProp;
+}) {
   const {t} = useTranslation();
   const theme = useTheme();
   const {logout: storeLogout} = useAuthStore();
@@ -54,7 +76,7 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
     (props: any) => (
       <Switch {...props} value={autoLogin} onValueChange={setAutoLogin} />
     ),
-    [autoLogin]
+    [autoLogin],
   );
 
   // 右侧稳定渲染函数：推送通知开关
@@ -66,7 +88,7 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
         onValueChange={setNotificationsEnabled}
       />
     ),
-    [notificationsEnabled, setNotificationsEnabled]
+    [notificationsEnabled, setNotificationsEnabled],
   );
 
   // 右侧稳定渲染函数：仅收藏好友通知开关
@@ -78,7 +100,7 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
         onValueChange={setNotificationsFavoritesOnly}
       />
     ),
-    [notificationsFavoritesOnly, setNotificationsFavoritesOnly]
+    [notificationsFavoritesOnly, setNotificationsFavoritesOnly],
   );
 
   const handleLogout = async () => {
@@ -94,18 +116,22 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
       // 清除本地状态
       storeLogout();
 
-      // 跳转到登录页
-      navigation.replace('Login');
-
-      Alert.alert(t('common.success'), t('auth.logout_success'), [{text: t('common.confirm')}]);
+      // 不需要手动跳转，导航会根据认证状态自动更新
+      Alert.alert(t('common.success'), t('auth.logout_success'), [
+        {text: t('common.confirm')},
+      ]);
     } catch (error) {
       logger.error(MODULE, 'Logout error', error);
-      Alert.alert(t('common.error'), t('auth.failed_retry'), [{text: t('common.confirm')}]);
+      Alert.alert(t('common.error'), t('auth.failed_retry'), [
+        {text: t('common.confirm')},
+      ]);
     }
   };
 
   const clearCache = () => {
-    Alert.alert(t('settings.clear_cache'), t('settings.cache_cleared'), [{text: t('common.confirm')}]);
+    Alert.alert(t('settings.clear_cache'), t('settings.cache_cleared'), [
+      {text: t('common.confirm')},
+    ]);
   };
 
   const getThemeLabel = (mode: ThemeMode) => {
@@ -127,7 +153,8 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
   };
 
   return (
-    <ScrollView style={[styles.container, {backgroundColor: theme.colors.background}]}>
+    <ScrollView
+      style={[styles.container, {backgroundColor: theme.colors.background}]}>
       {/* 账号设置 */}
       <List.Section>
         <List.Subheader>{t('settings.account')}</List.Subheader>
@@ -141,7 +168,9 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
         <Divider />
         <List.Item
           title={t('settings.auto_login')}
-          description={autoLogin ? t('settings.enabled') : t('settings.disabled')}
+          description={
+            autoLogin ? t('settings.enabled') : t('settings.disabled')
+          }
           left={leftLogin}
           right={renderAutoLoginRight}
         />
@@ -176,14 +205,22 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
         <List.Subheader>{t('settings.notifications')}</List.Subheader>
         <List.Item
           title={t('settings.push_notifications')}
-          description={notificationsEnabled ? t('settings.enabled') : t('settings.disabled')}
+          description={
+            notificationsEnabled
+              ? t('settings.enabled')
+              : t('settings.disabled')
+          }
           left={leftBell}
           right={renderNotificationsEnabledRight}
         />
         <Divider />
         <List.Item
           title={t('settings.favorites_only_notifications')}
-          description={notificationsFavoritesOnly ? t('settings.favorites_only') : t('settings.all_friends')}
+          description={
+            notificationsFavoritesOnly
+              ? t('settings.favorites_only')
+              : t('settings.all_friends')
+          }
           left={leftStar}
           right={renderNotificationsFavoritesOnlyRight}
         />
@@ -250,7 +287,9 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
             <Text>{t('auth.logout_confirm')}</Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button onPress={() => setLogoutDialogVisible(false)}>{t('common.cancel')}</Button>
+            <Button onPress={() => setLogoutDialogVisible(false)}>
+              {t('common.cancel')}
+            </Button>
             <Button onPress={handleLogout}>{t('common.confirm')}</Button>
           </Dialog.Actions>
         </Dialog>
@@ -289,13 +328,24 @@ export default function SettingsScreen({navigation}: {navigation: SettingsScreen
             <RadioButton.Group
               onValueChange={handleThemeChange}
               value={themeMode}>
-              <RadioButton.Item label={t('settings.theme_mode.light')} value="light" />
-              <RadioButton.Item label={t('settings.theme_mode.dark')} value="dark" />
-              <RadioButton.Item label={t('settings.theme_mode.auto')} value="auto" />
+              <RadioButton.Item
+                label={t('settings.theme_mode.light')}
+                value="light"
+              />
+              <RadioButton.Item
+                label={t('settings.theme_mode.dark')}
+                value="dark"
+              />
+              <RadioButton.Item
+                label={t('settings.theme_mode.auto')}
+                value="auto"
+              />
             </RadioButton.Group>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button onPress={() => setThemeDialogVisible(false)}>{t('common.cancel')}</Button>
+            <Button onPress={() => setThemeDialogVisible(false)}>
+              {t('common.cancel')}
+            </Button>
           </Dialog.Actions>
         </Dialog>
       </Portal>

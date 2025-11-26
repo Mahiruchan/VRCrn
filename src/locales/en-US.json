@@ -213,6 +213,11 @@
     "network_error": "Network error, please check your connection",
     "remember_me": "Remember me",
     "forgot_password": "Forgot password?",
+    "quick_login": "Quick Login",
+    "manage_accounts": "Manage Accounts",
+    "active": "Active",
+    "delete_account_title": "Delete Account",
+    "delete_account_confirm": "Are you sure you want to remove this account from quick login?",
     "two_factor": {
       "title": "Two-Factor Authentication",
       "select_method": "Select verification method:",
@@ -434,10 +439,10 @@
         "online_title": "{{displayName}} came online",
         "online_body": "Just came online",
         "offline_title": "{{displayName}} went offline",
-      "offline_body": "Went offline",
-      "channel_name": "VRChat Feed",
-      "no_content": "No content"
-    }
+        "offline_body": "Went offline",
+        "channel_name": "VRChat Feed",
+        "no_content": "No content"
+      }
     },
     "friends": {
       "fetch_failed": "Failed to fetch friends",
