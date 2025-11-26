@@ -213,6 +213,11 @@
     "network_error": "网络错误，请检查网络连接",
     "remember_me": "记住我",
     "forgot_password": "忘记密码？",
+    "quick_login": "快速登录",
+    "manage_accounts": "管理账号",
+    "active": "活跃",
+    "delete_account_title": "删除账号",
+    "delete_account_confirm": "确定要从快速登录中移除这个账号吗？",
     "two_factor": {
       "title": "两步验证",
       "select_method": "选择验证方式：",
@@ -434,10 +439,10 @@
         "online_title": "{{displayName}} 上线了",
         "online_body": "刚刚上线",
         "offline_title": "{{displayName}} 下线了",
-      "offline_body": "已离线",
-      "channel_name": "VRChat 动态",
-      "no_content": "无内容"
-    }
+        "offline_body": "已离线",
+        "channel_name": "VRChat 动态",
+        "no_content": "无内容"
+      }
     },
     "friends": {
       "fetch_failed": "获取好友失败",
