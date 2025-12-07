@@ -1,12 +1,11 @@
 import CookieManager from '@react-native-cookies/cookies';
 
-import { api } from '@/services/api';
+import i18n from '@/i18n';
+import {api} from '@/services/api';
 import {cookieManager} from '@/services/cookieManager';
 import type {AuthResult} from '@/types/api';
 import {AuthState, VRCApiError} from '@/types/api';
 import {logger} from '@/utils/logger';
-import i18n from '@/i18n';
-
 
 const MODULE = 'Auth';
 
@@ -21,14 +20,14 @@ export const getAuthToken = async (): Promise<string | null> => {
   try {
     const response = await api.get('/auth');
     const tokenName = response.data.token;
-    
+
     if (!tokenName) {
       logger.warn(MODULE, '/auth returned empty token');
       return null;
     }
-    
+
     logger.info(MODULE, `Got auth token name: ${tokenName}`);
-    
+
     // 直接返回 token 名称（cookie 名称）
     // WebSocket 和 HTTP 请求会自动使用 native CookieManager 中的 cookie
     // 不需要验证 cookieManager 中是否存在，因为：
@@ -96,12 +95,18 @@ export async function syncAuthCookiesWithRetry(
 
         logger.debug(MODULE, `Cookie not ready, retry ${i + 1}/${maxRetries}`);
       } catch (cookieError) {
-        logger.warn(MODULE, `Failed to read cookies on attempt ${i + 1}`, cookieError);
+        logger.warn(
+          MODULE,
+          `Failed to read cookies on attempt ${i + 1}`,
+          cookieError,
+        );
       }
 
       // 未找到，稍等再试（使用指数退避）
       const backoffDelay = Math.min(delayMs * Math.pow(1.5, i), 3000);
-      await new Promise<void>(resolve => setTimeout(() => resolve(), backoffDelay));
+      await new Promise<void>(resolve =>
+        setTimeout(() => resolve(), backoffDelay),
+      );
     }
 
     logger.error(MODULE, 'Failed to resolve real cookie value after retries');
@@ -131,13 +136,15 @@ export async function loginBasic(
     // 不依赖 native CookieManager 的异步同步
     const setCookieHeader = res.headers['set-cookie'];
     if (setCookieHeader) {
-      const cookies = Array.isArray(setCookieHeader) ? setCookieHeader : [setCookieHeader];
-      
+      const cookies = Array.isArray(setCookieHeader)
+        ? setCookieHeader
+        : [setCookieHeader];
+
       for (const cookieStr of cookies) {
         const parts = cookieStr.split(';');
         const [nameValue] = parts;
         const [name, value] = nameValue?.split('=').map(s => s.trim()) || [];
-        
+
         // 保存 authcookie_* 类型的 cookie
         if (name && value && name.startsWith('authcookie_')) {
           logger.info(MODULE, `Found auth cookie in response: ${name}`);
@@ -146,7 +153,7 @@ export async function loginBasic(
             path: '/',
             maxAge: 365 * 24 * 60 * 60,
           });
-          
+
           // 双栈会话设置：写入 Cookie 至 RN 原生层（CookieManager），使针对 api.vrchat.cloud 与 pipeline.vrchat.cloud 的原生网络请求共享鉴权上下文
           try {
             await CookieManager.set('https://api.vrchat.cloud', {
@@ -154,18 +161,26 @@ export async function loginBasic(
               value,
               domain: '.vrchat.cloud',
               path: '/',
-              expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+              expires: new Date(
+                Date.now() + 365 * 24 * 60 * 60 * 1000,
+              ).toISOString(),
             });
             await CookieManager.set('https://pipeline.vrchat.cloud', {
               name,
               value,
               domain: '.vrchat.cloud',
               path: '/',
-              expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+              expires: new Date(
+                Date.now() + 365 * 24 * 60 * 60 * 1000,
+              ).toISOString(),
             });
             logger.info(MODULE, 'Auth cookie set successfully');
           } catch (nativeError) {
-            logger.warn(MODULE, 'Failed to set native cookie (non-critical)', nativeError);
+            logger.warn(
+              MODULE,
+              'Failed to set native cookie (non-critical)',
+              nativeError,
+            );
           }
         }
       }
@@ -214,7 +229,9 @@ export async function loginBasic(
     return {
       state: AuthState.NETWORK_ERROR,
       message:
-        error instanceof Error ? error.message : i18n.t('auth.errors.unknownError'),
+        error instanceof Error
+          ? error.message
+          : i18n.t('auth.errors.unknownError'),
     };
   }
 }
@@ -236,22 +253,31 @@ export async function verifyTwoFactor(
     // **关键修改**：2FA 验证后也直接从响应头中提取并保存 cookie
     const setCookieHeader = res.headers['set-cookie'];
     if (setCookieHeader) {
-      const cookies = Array.isArray(setCookieHeader) ? setCookieHeader : [setCookieHeader];
-      
+      const cookies = Array.isArray(setCookieHeader)
+        ? setCookieHeader
+        : [setCookieHeader];
+
       for (const cookieStr of cookies) {
         const parts = cookieStr.split(';');
         const [nameValue] = parts;
         const [name, value] = nameValue?.split('=').map(s => s.trim()) || [];
-        
+
         // 保存 authcookie_* 和 twoFactorAuth_* 类型的 cookie
-        if (name && value && (name.startsWith('authcookie_') || name.startsWith('twoFactorAuth_'))) {
-          logger.info(MODULE, `Found ${name.startsWith('auth') ? 'auth' : '2FA'} cookie in response: ${name}`);
+        if (
+          name &&
+          value &&
+          (name.startsWith('authcookie_') || name.startsWith('twoFactorAuth_'))
+        ) {
+          logger.info(
+            MODULE,
+            `Found ${name.startsWith('auth') ? 'auth' : '2FA'} cookie in response: ${name}`,
+          );
           cookieManager.setCookie(name, value, {
             domain: 'api.vrchat.cloud',
             path: '/',
             maxAge: 365 * 24 * 60 * 60,
           });
-          
+
           // 同时设置到 native CookieManager
           try {
             await CookieManager.set('https://api.vrchat.cloud', {
@@ -259,18 +285,26 @@ export async function verifyTwoFactor(
               value,
               domain: '.vrchat.cloud',
               path: '/',
-              expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+              expires: new Date(
+                Date.now() + 365 * 24 * 60 * 60 * 1000,
+              ).toISOString(),
             });
             await CookieManager.set('https://pipeline.vrchat.cloud', {
               name,
               value,
               domain: '.vrchat.cloud',
               path: '/',
-              expires: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+              expires: new Date(
+                Date.now() + 365 * 24 * 60 * 60 * 1000,
+              ).toISOString(),
             });
             logger.info(MODULE, `${name} cookie set successfully`);
           } catch (nativeError) {
-            logger.warn(MODULE, 'Failed to set native cookie (non-critical)', nativeError);
+            logger.warn(
+              MODULE,
+              'Failed to set native cookie (non-critical)',
+              nativeError,
+            );
           }
         }
       }
@@ -305,7 +339,10 @@ export async function verifyTwoFactor(
 
     return {
       state: AuthState.NETWORK_ERROR,
-      message: error instanceof Error ? error.message : i18n.t('auth.errors.verificationFailed'),
+      message:
+        error instanceof Error
+          ? error.message
+          : i18n.t('auth.errors.verificationFailed'),
     };
   }
 }

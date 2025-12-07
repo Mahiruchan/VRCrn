@@ -90,7 +90,9 @@ export const addFeedItem = async (item: FeedItem): Promise<void> => {
 /**
  * 清除旧的 Feed 数据
  */
-export const clearOldFeedItems = async (daysToKeep: number = 7): Promise<void> => {
+export const clearOldFeedItems = async (
+  daysToKeep: number = 7,
+): Promise<void> => {
   // 清理策略：根据保留天数从本地数据库删除历史数据；当前为占位实现，将来可加入归档与压缩机制
   logger.debug(MODULE, 'Clear old feed items', {daysToKeep});
 };

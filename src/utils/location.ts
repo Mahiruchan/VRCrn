@@ -4,8 +4,8 @@
  * 统一处理 VRChat 位置字符串的解析
  */
 
-import {LocationType, type ParsedLocation} from '@/types/friend';
 import i18n from '@/i18n';
+import {LocationType, type ParsedLocation} from '@/types/friend';
 
 /**
  * 解析 VRChat 位置字符串

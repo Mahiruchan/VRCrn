@@ -6,8 +6,8 @@
 
 import type {AxiosError} from 'axios';
 import axios from 'axios';
-import i18n from '@/i18n';
 
+import i18n from '@/i18n';
 import {logger} from '@/utils/logger';
 
 const MODULE = 'ErrorHandler';

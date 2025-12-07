@@ -6,9 +6,9 @@ import FastImage from 'react-native-fast-image';
 import {ActivityIndicator, Button, Card, Chip, Text} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
+import {useAppTheme} from '@/hooks/useAppTheme';
 import {useWorldStore} from '@/store/world';
 import type {WorldDetailScreenRouteProp} from '@/types/navigation';
-import {useAppTheme} from '@/hooks/useAppTheme';
 
 export default function WorldDetailScreen({route}: {route: WorldDetailScreenRouteProp}) {
   const {t} = useTranslation();

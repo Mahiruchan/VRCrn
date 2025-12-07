@@ -1,5 +1,10 @@
 import React, {useEffect} from 'react';
-import {PaperProvider, MD3LightTheme, MD3DarkTheme, configureFonts} from 'react-native-paper';
+import {
+  PaperProvider,
+  MD3LightTheme,
+  MD3DarkTheme,
+  configureFonts,
+} from 'react-native-paper';
 import {AppState, Platform, Appearance} from 'react-native';
 import notifee, {EventType} from '@notifee/react-native';
 
@@ -78,7 +83,7 @@ const AppContent = () => {
         console.log('[App] Initializing permissions...');
         const permissionStatus = await permissionService.initialize();
         console.log('[App] Permission status:', permissionStatus);
-        
+
         if (!permissionService.areAllPermissionsGranted()) {
           console.warn('[App] Some permissions are missing:', permissionStatus);
         }
@@ -108,58 +113,72 @@ const AppContent = () => {
     // 🔔 监听应用状态变化（前台/后台）
     const appStateSubscription = AppState.addEventListener(
       'change',
-      async (nextAppState) => {
+      async nextAppState => {
         console.log('[App] AppState changed to:', nextAppState);
 
         if (nextAppState === 'active') {
           console.log('[App] 🟢 App became ACTIVE (foreground)');
-          
+
           // 应用回到前台时，检查前台服务状态
           if (authToken && Platform.OS === 'android') {
             const serviceInfo = backgroundService.getServiceInfo();
-            console.log('[App] Background service info on foreground:', serviceInfo);
-            
+            console.log(
+              '[App] Background service info on foreground:',
+              serviceInfo,
+            );
+
             // 如果前台服务正在运行，更新通知状态
             if (serviceInfo.isRunning) {
-              console.log('[App] Updating background service notification for foreground');
+              console.log(
+                '[App] Updating background service notification for foreground',
+              );
               await backgroundService.updateNotification(
                 'VRCX WebSocket连接',
-                '应用已回到前台，连接正常运行'
+                '应用已回到前台，连接正常运行',
               );
             } else {
-              console.log('[App] Background service not running when app became active');
+              console.log(
+                '[App] Background service not running when app became active',
+              );
             }
           }
         } else if (nextAppState === 'background') {
           console.log('[App] 🔴 App went to BACKGROUND');
-          
+
           // 应用进入后台时，启动前台服务（仅Android）
           if (authToken && Platform.OS === 'android') {
             try {
               const serviceInfo = backgroundService.getServiceInfo();
-              console.log('[App] Current service info before background start:', serviceInfo);
-              
+              console.log(
+                '[App] Current service info before background start:',
+                serviceInfo,
+              );
+
               if (!backgroundService.isServiceRunning()) {
-                console.log('[App] Starting background service for WebSocket connection');
+                console.log(
+                  '[App] Starting background service for WebSocket connection',
+                );
                 await backgroundService.start({
                   taskTitle: 'VRCX WebSocket连接',
                   taskDesc: '保持与VRChat服务器的连接以接收实时更新',
                 });
                 console.log('[App] Background service started successfully');
               } else {
-                console.log('[App] Background service already running, updating notification');
+                console.log(
+                  '[App] Background service already running, updating notification',
+                );
                 await backgroundService.updateNotification(
                   'VRCX WebSocket连接',
-                  '应用在后台运行，保持连接活跃'
+                  '应用在后台运行，保持连接活跃',
                 );
               }
             } catch (error) {
               console.error('[App] Failed to start background service:', error);
-              
+
               // 发送错误通知给用户
               await notificationService.showNotification(
                 'VRCX后台服务启动失败',
-                '无法启动后台服务，请检查应用权限设置'
+                '无法启动后台服务，请检查应用权限设置',
               );
             }
           }
@@ -180,7 +199,7 @@ const AppContent = () => {
 
       if (type === EventType.PRESS) {
         console.log('[App] Notification pressed:', detail.notification);
-        
+
         // 如果点击的是前台服务通知，可以执行特定操作
         if (detail.notification?.data?.type === 'background_service') {
           console.log('[App] Background service notification pressed');
@@ -195,16 +214,22 @@ const AppContent = () => {
         if (isValid) {
           // 认证状态有效，启动配置服务
           configService.start();
-          
+
           // 如果应用启动时就在后台（不太可能，但为了完整性），启动前台服务
-          if (AppState.currentState === 'background' && Platform.OS === 'android') {
+          if (
+            AppState.currentState === 'background' &&
+            Platform.OS === 'android'
+          ) {
             try {
               await backgroundService.start({
                 taskTitle: 'VRCX WebSocket连接',
                 taskDesc: '保持与VRChat服务器的连接以接收实时更新',
               });
             } catch (error) {
-              console.error('[App] Failed to start background service on init:', error);
+              console.error(
+                '[App] Failed to start background service on init:',
+                error,
+              );
             }
           }
         }
@@ -218,7 +243,7 @@ const AppContent = () => {
       appStateSubscription.remove(); // 移除 AppState 监听
       unsubscribeForeground(); // 取消通知事件监听
       configService.stop();
-      
+
       // 停止前台服务
       if (Platform.OS === 'android') {
         backgroundService.stop().catch(error => {
@@ -236,10 +261,13 @@ const AppContent = () => {
     } else {
       // 用户登出时停止配置服务和前台服务
       configService.stop();
-      
+
       if (Platform.OS === 'android') {
         backgroundService.stop().catch(error => {
-          console.error('[App] Failed to stop background service on logout:', error);
+          console.error(
+            '[App] Failed to stop background service on logout:',
+            error,
+          );
         });
       }
     }

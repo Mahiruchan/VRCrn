@@ -7,8 +7,8 @@ import {Platform} from 'react-native';
 
 import notifee, {AndroidCategory, type AndroidChannel, AndroidImportance} from '@notifee/react-native';
 
-import {logger} from '@/utils/logger';
 import i18n from '@/i18n';
+import {logger} from '@/utils/logger';
 
 const MODULE = 'NotificationService';
 

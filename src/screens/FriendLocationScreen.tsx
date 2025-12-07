@@ -8,10 +8,10 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {FlashList} from '@shopify/flash-list';
 
 import ProfileImage from '@/components/ProfileImage';
+import {useAppTheme} from '@/hooks/useAppTheme';
 import {useFriendStore} from '@/store/friend';
 import type {FriendLocationScreenNavigationProp} from '@/types/navigation';
 import {extractWorldId} from '@/utils/location';
-import {useAppTheme} from '@/hooks/useAppTheme';
 
 interface LocationGroup {
   worldName: string;

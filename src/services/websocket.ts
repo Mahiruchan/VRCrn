@@ -6,10 +6,10 @@
 
 import CookieManager from '@react-native-cookies/cookies';
 
-import i18n from '@/i18n';
 import {createAvatarFeed, createBioFeed, createFriendFeed, createGPSFeed, createOfflineFeed, createOnlineFeed, createStatusFeed, createUnfriendFeed} from '@/api/feed';
 import {WEBSOCKET_TIMEOUTS} from '@/constants/timeout';
 import {WEBSOCKET_TIMING} from '@/constants/timing';
+import i18n from '@/i18n';
 import { api } from '@/services/api';
 import {useFeedStore} from '@/store/feed';
 import {useFriendStore} from '@/store/friend';

@@ -12,9 +12,9 @@ import {
   Title,
 } from 'react-native-paper';
 
+import {useAppTheme} from '@/hooks/useAppTheme';
 import {backgroundService} from '@/services/backgroundService';
 import {websocketService} from '@/services/websocket';
-import {useAppTheme} from '@/hooks/useAppTheme';
 import {useAuthStore} from '@/store/auth';
 
 const BackgroundServiceScreen = () => {

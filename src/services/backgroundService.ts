@@ -1,7 +1,9 @@
 import BackgroundActions from 'react-native-background-actions';
 
-import { debugLogger, logError,logInfo, logWarn } from '../utils/debugLogger';
 import i18n from '@/i18n';
+
+import { debugLogger, logError,logInfo, logWarn } from '../utils/debugLogger';
+
 import { notificationService } from './notificationService';
 import { websocketService } from './websocket';
 
