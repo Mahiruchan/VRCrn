@@ -67,7 +67,12 @@ function isValidTranslationKey(key) {
   }
 
   // 排除文件路径
-  if (key.startsWith('/') || key.includes('./') || key.includes('../') || key.includes('@/')) {
+  if (
+    key.startsWith('/') ||
+    key.includes('./') ||
+    key.includes('../') ||
+    key.includes('@/')
+  ) {
     return false;
   }
 
@@ -82,7 +87,13 @@ function isValidTranslationKey(key) {
   }
 
   // 排除包含代码结构的键
-  if (key.includes('{') || key.includes('}') || key.includes(')') || key.includes('(') || key.includes(',')) {
+  if (
+    key.includes('{') ||
+    key.includes('}') ||
+    key.includes(')') ||
+    key.includes('(') ||
+    key.includes(',')
+  ) {
     return false;
   }
 
@@ -171,11 +182,14 @@ function checkMissingTranslations() {
   });
 
   // 检查i18n文件中存在但代码中未使用的键（可选）
-  const unusedKeys = Array.from(allI18nKeys).filter(key => !usedKeys.includes(key));
+  const unusedKeys = Array.from(allI18nKeys).filter(
+    key => !usedKeys.includes(key),
+  );
 
   if (unusedKeys.length > 0) {
     console.log('i18n文件中存在但代码中未使用的键（可能是冗余）：');
-    unusedKeys.slice(0, 20).forEach(key => { // 只显示前20个
+    unusedKeys.slice(0, 20).forEach(key => {
+      // 只显示前20个
       console.log(`   - ${key}`);
     });
     if (unusedKeys.length > 20) {
@@ -191,7 +205,7 @@ function checkMissingTranslations() {
       result[lang] = usedKeys.filter(key => !langKeys.includes(key));
       return result;
     }, {}),
-    unusedKeys
+    unusedKeys,
   };
 }
 
@@ -200,15 +214,16 @@ function generateCompletionSuggestions(results) {
   console.log('补全建议：\n');
 
   // 为缺失的键生成默认值（使用键名作为默认值）
-  const { missingInI18n, missingByLanguage } = results;
+  const {missingInI18n, missingByLanguage} = results;
 
   if (missingInI18n.length > 0) {
     console.log('英语默认补全（en-US.json）：');
     missingInI18n.forEach(key => {
       // 使用键名作为默认值，转换格式（例如 "login.title" → "Login Title"）
-      const defaultValue = key.split('.').map(part =>
-        part.charAt(0).toUpperCase() + part.slice(1)
-      ).join(' ');
+      const defaultValue = key
+        .split('.')
+        .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(' ');
       console.log(`   "${key}": "${defaultValue}",`);
     });
     console.log(`\n`);
@@ -241,7 +256,10 @@ function main() {
 
     // 统计总缺失数量
     const totalMissing = results.missingInI18n.length;
-    const totalByLang = Object.values(results.missingByLanguage).reduce((sum, keys) => sum + keys.length, 0);
+    const totalByLang = Object.values(results.missingByLanguage).reduce(
+      (sum, keys) => sum + keys.length,
+      0,
+    );
 
     console.log('检测总结：');
     console.log(`   总缺失键数量：${totalMissing}`);

@@ -3,11 +3,11 @@ import {createJSONStorage, persist} from 'zustand/middleware';
 
 import type {FeedItem, FeedType} from '@/api/feed';
 import {addFeedItem} from '@/api/feed';
+import i18n from '@/i18n';
 import {notificationService} from '@/services/notificationService';
 import {StorageManager} from '@/services/storage';
 import {parseVRChatLocation} from '@/utils/location';
 import {logger} from '@/utils/logger';
-import i18n from '@/i18n';
 
 import {useFriendStore} from './friend';
 

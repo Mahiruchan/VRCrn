@@ -8,10 +8,10 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import {Buffer} from 'buffer';
 
-import {storage} from '@/services/api';
-import {OSCBuilder} from '@/utils/osc';
 import {useAppTheme} from '@/hooks/useAppTheme';
 import i18n from '@/i18n';
+import {storage} from '@/services/api';
+import {OSCBuilder} from '@/utils/osc';
 
 // RN 环境下为确保可用，设置全局 Buffer（某些环境没有原生 Buffer）
 const g = globalThis as unknown as {Buffer?: typeof Buffer};
@@ -68,14 +68,14 @@ export default function OSCChatScreen() {
   const rawPresets = storage.getString('osc.presets');
   const initialPresets: string[] = (() => {
     try {
-      const parsed = rawPresets ? JSON.parse(rawPresets) : defaultPresets;
+      const parsed = rawPresets ? JSON.parse(rawPresets) : getDefaultPresets();
       const normalized = normalizePresetList(parsed);
       // 预设持久化策略：将归一化后的列表写回存储，确保渲染与读取流程的数据结构稳定
       storage.set('osc.presets', JSON.stringify(normalized));
       return normalized;
     } catch {
-      storage.set('osc.presets', JSON.stringify(defaultPresets));
-      return defaultPresets;
+      storage.set('osc.presets', JSON.stringify(getDefaultPresets()));
+      return getDefaultPresets();
     }
   })();
   const [presets, setPresets] = useState<string[]>(initialPresets);

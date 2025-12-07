@@ -8,15 +8,15 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 const LeftCog = (props: any) => <List.Icon {...props} icon="cog" />;
 const RightChevron = (props: any) => <List.Icon {...props} icon="chevron-right" />;
 import {format} from 'date-fns';
-import {zhCN, enUS} from 'date-fns/locale';
+import {enUS,zhCN} from 'date-fns/locale';
 
 import ProfileImage, {extractProfileImageProps} from '@/components/ProfileImage';
+import {useAppTheme} from '@/hooks/useAppTheme';
 import {useAuthStore} from '@/store/auth';
 import {useFeedStore} from '@/store/feed';
 import {type User,useUserStore} from '@/store/user';
 import type {UserProfileScreenNavigationProp, UserProfileScreenRouteProp} from '@/types/navigation';
 import {logger} from '@/utils/logger';
-import {useAppTheme} from '@/hooks/useAppTheme';
 
 const MODULE = 'UserProfileScreen';
 

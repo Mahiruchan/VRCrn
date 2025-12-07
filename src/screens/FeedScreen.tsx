@@ -7,7 +7,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import {FlashList} from '@shopify/flash-list';
 import {formatDistanceToNow} from 'date-fns';
-import {zhCN, enUS} from 'date-fns/locale';
+import {enUS,zhCN} from 'date-fns/locale';
 
 import type {FeedItem, FeedType} from '@/api/feed';
 import ProfileImage, {

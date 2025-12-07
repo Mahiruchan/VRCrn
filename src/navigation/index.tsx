@@ -10,6 +10,7 @@ import type {RouteProp} from '@react-navigation/native';
 import {DarkTheme, DefaultTheme, NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 
+import {useAppTheme} from '@/hooks/useAppTheme';
 import FeedScreen from '@/screens/FeedScreen';
 import FriendsScreen from '@/screens/FriendsScreen';
 import HomeScreen from '@/screens/HomeScreen';
@@ -26,7 +27,6 @@ import {useAuthStore} from '@/store/auth';
 import {useThemeStore} from '@/store/theme';
 import type {MainTabParamList, RootStackParamList} from '@/types/navigation';
 import {logger} from '@/utils/logger';
-import {useAppTheme} from '@/hooks/useAppTheme';
 
 const MODULE = 'Navigation';
 

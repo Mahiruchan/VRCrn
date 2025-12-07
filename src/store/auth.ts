@@ -4,13 +4,13 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { getAuthToken, getConfig } from '@/api/auth';
 import { getCurrentUser } from '@/api/user';
 import i18n from '@/i18n';
+import { cookieManager } from '@/services/cookieManager';
 import { ApiError } from '@/services/errorHandler';
 import { StorageManager } from '@/services/storage';
 import { websocketService } from '@/services/websocket';
 import type { VRChatConfig } from '@/types/vrchat';
 import { logger } from '@/utils/logger';
 
-import { cookieManager } from '@/services/cookieManager';
 import { useToastStore } from './toast';
 import type { User } from './user';
 

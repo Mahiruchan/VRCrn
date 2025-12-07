@@ -3,8 +3,8 @@
  *
  * 管理应用的深浅主题切换
  */
-import {MMKV} from 'react-native-mmkv';
 import {Appearance} from 'react-native';
+import {MMKV} from 'react-native-mmkv';
 
 import {create} from 'zustand';
 import {createJSONStorage,persist} from 'zustand/middleware';

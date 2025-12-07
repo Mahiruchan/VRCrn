@@ -1,4 +1,4 @@
-import { api } from '@/services/api';
+import {api} from '@/services/api';
 import type {Friend} from '@/types/friend';
 
 export interface GetFriendsParams {
@@ -40,7 +40,10 @@ export interface DeleteHiddenFriendRequestParams {
   [key: string]: string | number | boolean | null;
 }
 
-export async function deleteHiddenFriendRequest(userId: string, params: DeleteHiddenFriendRequestParams) {
+export async function deleteHiddenFriendRequest(
+  userId: string,
+  params: DeleteHiddenFriendRequestParams,
+) {
   const res = await api.delete(`/user/${userId}/friendRequest`, {data: params});
   return res.data;
 }

@@ -11,10 +11,10 @@ import {useNavigation} from '@react-navigation/native';
 import {FlashList} from '@shopify/flash-list';
 
 import type {World} from '@/api/world';
+import {useAppTheme} from '@/hooks/useAppTheme';
 import {cookieManager} from '@/services/cookieManager';
 import {useWorldStore} from '@/store/world';
 import type {WorldsScreenNavigationProp} from '@/types/navigation';
-import {useAppTheme} from '@/hooks/useAppTheme';
 
 export default function WorldsScreen() {
   const {t} = useTranslation();

@@ -7,7 +7,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import {FlashList} from '@shopify/flash-list';
 import {format} from 'date-fns';
-import {zhCN, enUS} from 'date-fns/locale';
+import {enUS,zhCN} from 'date-fns/locale';
 
 import type {Notification} from '@/api/notification';
 import {useAppTheme} from '@/hooks/useAppTheme';
